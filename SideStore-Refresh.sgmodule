@@ -1,0 +1,10 @@
+#!name=SideStore 刷新模式（关闭 IPv6 VIF）
+#!desc=临时关闭 Surge 虚拟网卡的 IPv6 地址（ipv6-vif = disabled），供 SideStore 刷新签名使用；平时保持关闭状态，以维持主配置 ipv6-vif = auto 正常接管 IPv6。
+#!author=Tien
+#!homepage=https://github.com/summer87279149/surge-shared-modules
+#!category=iOS
+#!system=ios
+#!version=1.0.0
+
+[General]
+ipv6-vif = disabled

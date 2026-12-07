@@ -1,6 +1,6 @@
 # Surge 共享模块
 
-这个仓库维护 Apple Intelligence、抖音直连和金融服务模块。Apple Intelligence 和抖音直连供 iPhone 与 Mac 使用，金融服务供 iPhone 使用。
+这个仓库维护 Apple Intelligence、抖音直连、金融服务、Apple 金山云下载加速、T3 Code 代理加速以及 iOS SideStore 刷新模式模块。两端通用模块供 iPhone 与 Mac 共享，标注 iOS 专用的模块仅在 iPhone 启用。
 
 ## Apple Intelligence & English Siri
 
@@ -24,14 +24,34 @@ iPhone 使用 `Finance-US.sgmodule`。Bybit 走土耳其固定节点，`okx.com`
 
 在 iPhone 的 Surge 中启用 GitHub 版后，即可移除旧的本地模块。
 
+## Apple 下载加速 · 金山云江苏电信
+
+文件：`AppleCDN-Kingsoft-JSCT.sgmodule`
+
+将 App Store（`iosapps.itunes.apple.com`）与系统更新（`updates.cdn-apple.com`）定向至苹果金山云江苏电信专用池（`*.jsd.ksyunv5.com`），避开阿里云单连接限速节点。出国漫游或换运营商时可一键关闭。
+
+## T3 Code 代理加速
+
+文件：`T3Code-Proxy.sgmodule`
+
+将 T3 Code 远端中继域名（`t3.codes` / `t3coderelay.com`）交给 `Proxies` 策略组，避免国内直连 Cloudflare 晚高峰丢包与高延迟；不需要时一键关闭即可恢复直连。
+
+## SideStore 刷新模式（关闭 IPv6 VIF）
+
+文件：`SideStore-Refresh.sgmodule`（仅 iOS）
+
+主配置日常保持 `ipv6-vif = auto` 接管 IPv6 流量；每 7 天需要通过 SideStore 刷新签名时，临时启用该模块覆盖为 `ipv6-vif = disabled`，刷完关闭即可。
+
 ## 安装
 
 在 iPhone 或 Mac 上直接点下面的链接：
 
 - [安装 Apple Intelligence & English Siri](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsummer87279149%2Fsurge-shared-modules%2Fmain%2FAppleIntelligence.sgmodule)
 - [安装抖音 / 字节跳动直连](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsummer87279149%2Fsurge-shared-modules%2Fmain%2FDouyin-Direct.sgmodule)
-
 - [在 iPhone 安装金融服务 · 美国](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsummer87279149%2Fsurge-shared-modules%2Fmain%2FFinance-US.sgmodule)
+- [安装 Apple 下载加速 · 金山云江苏电信](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsummer87279149%2Fsurge-shared-modules%2Fmain%2FAppleCDN-Kingsoft-JSCT.sgmodule)
+- [安装 T3 Code 代理加速](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsummer87279149%2Fsurge-shared-modules%2Fmain%2FT3Code-Proxy.sgmodule)
+- [在 iPhone 安装 SideStore 刷新模式（关闭 IPv6 VIF）](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsummer87279149%2Fsurge-shared-modules%2Fmain%2FSideStore-Refresh.sgmodule)
 
 也可以在 Surge 的模块页面里选择从 URL 安装：
 
@@ -39,6 +59,9 @@ iPhone 使用 `Finance-US.sgmodule`。Bybit 走土耳其固定节点，`okx.com`
 https://raw.githubusercontent.com/summer87279149/surge-shared-modules/main/AppleIntelligence.sgmodule
 https://raw.githubusercontent.com/summer87279149/surge-shared-modules/main/Douyin-Direct.sgmodule
 https://raw.githubusercontent.com/summer87279149/surge-shared-modules/main/Finance-US.sgmodule
+https://raw.githubusercontent.com/summer87279149/surge-shared-modules/main/AppleCDN-Kingsoft-JSCT.sgmodule
+https://raw.githubusercontent.com/summer87279149/surge-shared-modules/main/T3Code-Proxy.sgmodule
+https://raw.githubusercontent.com/summer87279149/surge-shared-modules/main/SideStore-Refresh.sgmodule
 ```
 
 ## 注意事项
