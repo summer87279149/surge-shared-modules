@@ -1,23 +1,55 @@
 #!name=金融服务 · 美国（GitHub 版）
-#!desc=指定金融服务走 US。Bybit 固定走土耳其节点，OKX 的其他入口和相关服务走 Proxies。
-#!version=1.1.1
-#!system=ios
+#!desc=统一维护 Mac 与 iPhone 金融分流：PayPal 走 PayPal 策略组，Bybit 走土耳其固定节点，常见海外金融与 Infini 走 US，OKX 其他入口走 Proxies。
+#!version=2.0.0
 
 [Rule]
+RULE-SET,PayPal-Extra,PayPal,extended-matching
+RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/PayPal/PayPal.list,PayPal,extended-matching
 RULE-SET,Bybit,"🇹🇷 土耳其标准 IEPL 专线 1",extended-matching
 RULE-SET,Finance-US,US
 RULE-SET,OKX,Proxies
 
+[Ruleset PayPal-Extra]
+# 补全 blackmatrix7 PayPal.list 遗漏的官方短链、Braintree API、3DS 验证、子品牌、风控验证码与官方 IP 段
+# 官方短链与品牌短域名
+DOMAIN-SUFFIX,py.pl
+DOMAIN-SUFFIX,pypl.co
+DOMAIN-SUFFIX,venmo.me
+DOMAIN-SUFFIX,venmo.co
+# Braintree 新一代核心支付 GraphQL API
+DOMAIN-SUFFIX,braintree-api.com
+# 3D Secure 支付验证（PayPal / Braintree 结账官方 CSP 要求）
+DOMAIN-SUFFIX,cardinalcommerce.com
+# PayPal 旗下子品牌与生态服务（Hyperwallet / Honey / Zettle / Chargehound）
+DOMAIN-SUFFIX,hyperwallet.com
+DOMAIN-SUFFIX,paylution.com
+DOMAIN-SUFFIX,joinhoney.com
+DOMAIN-SUFFIX,honey.io
+DOMAIN-SUFFIX,zettle.com
+DOMAIN-SUFFIX,izettle.com
+DOMAIN-SUFFIX,chargehound.com
+# PayPal / Venmo 专用风控与验证码（避免与美国出口 IP 不一致触发风控）
+DOMAIN,paypal-api.arkoselabs.com
+DOMAIN,venmo-api.arkoselabs.com
+DOMAIN-SUFFIX,online-metrix.net
+# 生态 App User-Agent 补充
+USER-AGENT,Venmo*
+USER-AGENT,Xoom*
+# PayPal 官方自有 IPv4 网段（AS17012 / EU）兜底
+IP-CIDR,64.4.240.0/21,no-resolve
+IP-CIDR,64.4.248.0/22,no-resolve
+IP-CIDR,66.211.168.0/22,no-resolve
+IP-CIDR,91.243.72.0/23,no-resolve
+IP-CIDR,173.0.80.0/20,no-resolve
+IP-CIDR,185.177.52.0/22,no-resolve
+
 [Ruleset Finance-US]
-# 支付与跨境收款
-DOMAIN-SUFFIX,paypal.com
-DOMAIN-SUFFIX,paypalobjects.com
+# 支付与跨境收款（PayPal / Venmo 由上方 PayPal 规则集走独立 PayPal 策略组）
 DOMAIN-SUFFIX,wise.com
 DOMAIN,dashboard.stripe.com
 DOMAIN-SUFFIX,payoneer.com
 DOMAIN-SUFFIX,revolut.com
 DOMAIN-SUFFIX,airwallex.com
-DOMAIN-SUFFIX,venmo.com
 DOMAIN-SUFFIX,infini.money
 DOMAIN,infini-public-assets.s3.ap-east-1.amazonaws.com
 

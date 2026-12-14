@@ -20,9 +20,11 @@
 
 ## 金融服务 · 美国（GitHub 版）
 
-iPhone 使用 `Finance-US.sgmodule`。Bybit 走土耳其固定节点，`okx.com` 和 `okex.com` 走 `US`，其余收录的 OKX 域名走 `Proxies`。
+文件：`Finance-US.sgmodule`（Mac 与 iPhone 共用）
 
-在 iPhone 的 Surge 中启用 GitHub 版后，即可移除旧的本地模块。
+统一维护金融服务分流规则：PayPal 及其生态/风控域名走主配置里的 `PayPal` 策略组，Bybit 固定走土耳其节点，常见海外金融（含 Infini、`okx.com`/`okex.com`）走 `US`，其余收录的 OKX 域名走 `Proxies`。
+
+> 注意：Surge 模块不支持定义 `[Proxy Group]`，`PayPal` / `US` / `Proxies` 策略组仍保留在主配置 `xtsurge.conf` 中；两端启用 GitHub 版后即可移除旧的本地金融模块。
 
 ## Apple 下载加速 · 金山云江苏电信
 
@@ -48,7 +50,7 @@ iPhone 使用 `Finance-US.sgmodule`。Bybit 走土耳其固定节点，`okx.com`
 
 - [安装 Apple Intelligence & English Siri](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsummer87279149%2Fsurge-shared-modules%2Fmain%2FAppleIntelligence.sgmodule)
 - [安装抖音 / 字节跳动直连](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsummer87279149%2Fsurge-shared-modules%2Fmain%2FDouyin-Direct.sgmodule)
-- [在 iPhone 安装金融服务 · 美国](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsummer87279149%2Fsurge-shared-modules%2Fmain%2FFinance-US.sgmodule)
+- [安装金融服务 · 美国（Mac / iPhone）](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsummer87279149%2Fsurge-shared-modules%2Fmain%2FFinance-US.sgmodule)
 - [安装 Apple 下载加速 · 金山云江苏电信](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsummer87279149%2Fsurge-shared-modules%2Fmain%2FAppleCDN-Kingsoft-JSCT.sgmodule)
 - [安装 T3 Code 代理加速](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsummer87279149%2Fsurge-shared-modules%2Fmain%2FT3Code-Proxy.sgmodule)
 - [在 iPhone 安装 SideStore 刷新模式（关闭 IPv6 VIF）](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsummer87279149%2Fsurge-shared-modules%2Fmain%2FSideStore-Refresh.sgmodule)
