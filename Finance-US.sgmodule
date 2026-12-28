@@ -1,0 +1,162 @@
+#!name=金融服务 · 美国（GitHub 版）
+#!desc=Version 2.1.0. 统一维护 Mac 与 iPhone 金融分流：PayPal 走 PayPal 策略组，Bybit 走参数 BybitPolicy（默认 Proxies），常见海外金融与 Infini 走 US，OKX 其他入口走 Proxies。
+#!author=Tien
+#!homepage=https://github.com/summer87279149/surge-shared-modules
+#!category=Finance
+#!version=2.1.0
+#!arguments=BybitPolicy:Proxies
+#!arguments-desc=BybitPolicy: Bybit 分流使用的策略组或固定节点名称（默认 Proxies，可按需修改为你的指定地区策略组或固定节点）。
+
+[Rule]
+# 金融服务 · 美国 v2.1.0
+RULE-SET,PayPal-Extra,PayPal,extended-matching
+RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/PayPal/PayPal.list,PayPal,extended-matching
+RULE-SET,Bybit,{{{BybitPolicy}}},extended-matching
+RULE-SET,Finance-US,US
+RULE-SET,OKX,Proxies
+
+[Ruleset PayPal-Extra]
+# 补全 blackmatrix7 PayPal.list 遗漏的官方短链、Braintree API、3DS 验证、子品牌、风控验证码与官方 IP 段
+# 官方短链与品牌短域名
+DOMAIN-SUFFIX,py.pl
+DOMAIN-SUFFIX,pypl.co
+DOMAIN-SUFFIX,venmo.me
+DOMAIN-SUFFIX,venmo.co
+# Braintree 新一代核心支付 GraphQL API
+DOMAIN-SUFFIX,braintree-api.com
+# 3D Secure 支付验证（PayPal / Braintree 结账官方 CSP 要求）
+DOMAIN-SUFFIX,cardinalcommerce.com
+# PayPal 旗下子品牌与生态服务（Hyperwallet / Honey / Zettle / Chargehound）
+DOMAIN-SUFFIX,hyperwallet.com
+DOMAIN-SUFFIX,paylution.com
+DOMAIN-SUFFIX,joinhoney.com
+DOMAIN-SUFFIX,honey.io
+DOMAIN-SUFFIX,zettle.com
+DOMAIN-SUFFIX,izettle.com
+DOMAIN-SUFFIX,chargehound.com
+# PayPal / Venmo 专用风控与验证码（避免与美国出口 IP 不一致触发风控）
+DOMAIN,paypal-api.arkoselabs.com
+DOMAIN,venmo-api.arkoselabs.com
+DOMAIN-SUFFIX,online-metrix.net
+# 生态 App User-Agent 补充
+USER-AGENT,Venmo*
+USER-AGENT,Xoom*
+# PayPal 官方自有 IPv4 网段（AS17012 / EU）兜底
+IP-CIDR,64.4.240.0/21,no-resolve
+IP-CIDR,64.4.248.0/22,no-resolve
+IP-CIDR,66.211.168.0/22,no-resolve
+IP-CIDR,91.243.72.0/23,no-resolve
+IP-CIDR,173.0.80.0/20,no-resolve
+IP-CIDR,185.177.52.0/22,no-resolve
+
+[Ruleset Finance-US]
+# 支付与跨境收款（PayPal / Venmo 由上方 PayPal 规则集走独立 PayPal 策略组）
+DOMAIN-SUFFIX,wise.com
+DOMAIN,dashboard.stripe.com
+DOMAIN-SUFFIX,payoneer.com
+DOMAIN-SUFFIX,revolut.com
+DOMAIN-SUFFIX,airwallex.com
+DOMAIN-SUFFIX,infini.money
+DOMAIN,infini-public-assets.s3.ap-east-1.amazonaws.com
+
+# 加密货币交易所
+DOMAIN-SUFFIX,binance.com
+DOMAIN-SUFFIX,binance.us
+DOMAIN-SUFFIX,bnbstatic.com
+DOMAIN-SUFFIX,okx.com
+DOMAIN-SUFFIX,okex.com
+DOMAIN-SUFFIX,coinbase.com
+DOMAIN-SUFFIX,kraken.com
+DOMAIN-SUFFIX,bitget.com
+DOMAIN-SUFFIX,gate.com
+DOMAIN-SUFFIX,mexc.com
+DOMAIN-SUFFIX,kucoin.com
+DOMAIN-SUFFIX,crypto.com
+DOMAIN-SUFFIX,upbit.com
+DOMAIN-SUFFIX,bitstamp.net
+
+# 券商与交易客户端
+DOMAIN-SUFFIX,interactivebrokers.com
+DOMAIN-SUFFIX,interactivebrokers.com.hk
+DOMAIN-SUFFIX,interactivebrokers.com.sg
+DOMAIN-SUFFIX,interactivebrokers.co.jp
+DOMAIN-SUFFIX,ibllc.com
+DOMAIN-SUFFIX,ibllc.com.cn
+DOMAIN,api.ibkr.com
+DOMAIN-SUFFIX,robinhood.com
+DOMAIN-SUFFIX,schwab.com
+DOMAIN-SUFFIX,fidelity.com
+DOMAIN-SUFFIX,futuhk.com
+DOMAIN-SUFFIX,moomoo.com
+DOMAIN-SUFFIX,webull.com
+DOMAIN-SUFFIX,itiger.com
+
+# 证券交易所官网
+DOMAIN-SUFFIX,nyse.com
+DOMAIN-SUFFIX,nasdaq.com
+DOMAIN-SUFFIX,hkex.com.hk
+DOMAIN-SUFFIX,jpx.co.jp
+DOMAIN-SUFFIX,londonstockexchange.com
+DOMAIN-SUFFIX,euronext.com
+DOMAIN-SUFFIX,sse.com.cn
+DOMAIN-SUFFIX,szse.cn
+
+[Ruleset Bybit]
+DOMAIN-SUFFIX,bybit.com
+DOMAIN-SUFFIX,bybitglobal.com
+DOMAIN-SUFFIX,bybit.global
+DOMAIN-SUFFIX,bybitx.global
+DOMAIN-SUFFIX,bybitgum.com
+DOMAIN-SUFFIX,bybitgum.org
+DOMAIN-SUFFIX,bybits.io
+DOMAIN-SUFFIX,bybits.org
+DOMAIN-SUFFIX,explorebybit.com
+DOMAIN-SUFFIX,bybit-global.com
+DOMAIN-SUFFIX,bybit.cloud
+DOMAIN-SUFFIX,bybit.biz
+DOMAIN-SUFFIX,bybit.org
+DOMAIN-SUFFIX,bybit.tr
+DOMAIN-SUFFIX,bybit-tr.com
+DOMAIN-SUFFIX,bybit.eu
+DOMAIN-SUFFIX,bybit.nl
+DOMAIN-SUFFIX,bybit.kz
+DOMAIN-SUFFIX,bybit.ae
+DOMAIN-SUFFIX,bybit.id
+DOMAIN-SUFFIX,bybitgeorgia.ge
+DOMAIN-SUFFIX,bybit-ge.com
+DOMAIN-SUFFIX,bytick.com
+DOMAIN-SUFFIX,byapis.com
+DOMAIN-SUFFIX,bybit-aws.com
+DOMAIN-SUFFIX,bycsi.com
+DOMAIN-SUFFIX,bycbe.com
+DOMAIN-SUFFIX,bymj.io
+DOMAIN-SUFFIX,byabcde.com
+DOMAIN-SUFFIX,byapps.net
+DOMAIN-SUFFIX,byd3c3.com
+DOMAIN-SUFFIX,bybdc6.com
+DOMAIN-SUFFIX,byffbb.com
+DOMAIN-SUFFIX,ffe390afd658c19dcbf707e0597b846d.de
+DOMAIN-SUFFIX,ffbbbdc6d3c353211fe2ba39c9f744cd.com
+DOMAIN-SUFFIX,wsot2022.com
+DOMAIN-SUFFIX,ng-dex.com
+DOMAIN-SUFFIX,bycustody.com
+DOMAIN,api.manepa.jp
+DOMAIN,api-testnet.manepa.jp
+DOMAIN,stream.manepa.jp
+DOMAIN,api.spark-fintech.com
+DOMAIN,api-testnet.spark-fintech.com
+DOMAIN,stream.spark-fintech.com
+DOMAIN,monitor-frontend-collector.byoresvc.com
+DOMAIN,bybit-exchange.github.io
+DOMAIN,bybit.ada.support
+DOMAIN,bybit.onelink.me
+
+[Ruleset OKX]
+DOMAIN-SUFFIX,okx.ai
+DOMAIN-SUFFIX,okx.ac
+DOMAIN-SUFFIX,okx.cab
+DOMAIN-SUFFIX,okx-dns.com
+DOMAIN-SUFFIX,okx-dns1.com
+DOMAIN-SUFFIX,okx-dns2.com
+DOMAIN-SUFFIX,oklink.com
+DOMAIN-SUFFIX,xlayer.tech

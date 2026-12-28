@@ -1,0 +1,10 @@
+#!name=T3 Code 代理加速
+#!desc=将 T3 Code 远端中继域名 (t3.codes / t3coderelay.com) 走 Proxies 策略组，避开直连 Cloudflare 晚高峰丢包与高延迟。不需要时一键关闭即可恢复直连。
+#!author=Tien
+#!homepage=https://github.com/summer87279149/surge-shared-modules
+#!category=Proxy
+#!version=1.0.0
+
+[Rule]
+DOMAIN-SUFFIX,t3.codes,Proxies
+DOMAIN-SUFFIX,t3coderelay.com,Proxies
