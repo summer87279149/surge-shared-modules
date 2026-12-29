@@ -1,0 +1,10 @@
+#!name=Apple 下载加速 · 金山云江苏电信
+#!desc=将 App Store (iosapps.itunes.apple.com) 与系统更新 (updates.cdn-apple.com) 定向到苹果金山云江苏电信专用池 (*.jsd.ksyunv5.com)，避开阿里云单连接限速节点。适合江苏电信宽带，出国漫游或下载异常时一键关闭即可。
+#!author=Tien
+#!homepage=https://github.com/summer87279149/surge-shared-modules
+#!category=Apple
+#!version=1.0.0
+
+[Host]
+iosapps.itunes.apple.com = iosapps.jsd.ksyunv5.com, server:system
+updates.cdn-apple.com = updates.jsd.ksyunv5.com, server:system

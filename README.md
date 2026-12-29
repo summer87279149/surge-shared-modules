@@ -1,6 +1,6 @@
 # Surge 共享模块
 
-公开维护的 Surge iOS / macOS 实用模块合集，覆盖 Apple Intelligence、视频去 PCDN 加速、金融服务分流、T3 Code 代理加速以及 iOS SideStore 刷新模式。
+公开维护的 Surge iOS / macOS 实用模块合集，覆盖 Apple Intelligence、Apple 下载加速（金山云江苏电信）、视频去 PCDN 加速、金融服务分流、T3 Code 代理加速以及 iOS SideStore 刷新模式。
 
 > **非常欢迎并鼓励各种 Pull Request 与 Issue！** 无论是补充新的视频 PCDN 域名、报告某个地区/运营商下的误伤或死片、优化已有模块，还是提交你常用的新 Surge 模块，都欢迎直接提 PR。详情见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
@@ -45,6 +45,12 @@
 
 主配置日常保持 `ipv6-vif = auto` 接管 IPv6 流量；每 7 天需要通过 SideStore 刷新签名时，临时启用该模块覆盖为 `ipv6-vif = disabled`，刷完关闭即可。
 
+## Apple 下载加速 · 金山云江苏电信
+
+文件：`AppleCDN-Kingsoft-JSCT.sgmodule`
+
+将 App Store（`iosapps.itunes.apple.com`）与系统更新（`updates.cdn-apple.com`）定向到苹果金山云江苏电信专用池（`*.jsd.ksyunv5.com`），避开阿里云单连接限速节点。适合江苏电信宽带，出国漫游或下载异常时一键关闭即可。
+
 ## 安装
 
 在 iPhone 或 Mac 上直接点下面的链接：
@@ -54,6 +60,7 @@
 - [安装视频去 PCDN 加速（官源 CDN）](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsummer87279149%2Fsurge-shared-modules%2Fmain%2FVideoPCDN-Block.sgmodule)
 - [安装 T3 Code 代理加速](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsummer87279149%2Fsurge-shared-modules%2Fmain%2FT3Code-Proxy.sgmodule)
 - [在 iPhone 安装 SideStore 刷新模式（关闭 IPv6 VIF）](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsummer87279149%2Fsurge-shared-modules%2Fmain%2FSideStore-Refresh.sgmodule)
+- [安装 Apple 下载加速 · 金山云江苏电信](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsummer87279149%2Fsurge-shared-modules%2Fmain%2FAppleCDN-Kingsoft-JSCT.sgmodule)
 
 也可以在 Surge 的模块页面里选择从 URL 安装：
 
@@ -63,6 +70,7 @@ https://raw.githubusercontent.com/summer87279149/surge-shared-modules/main/Finan
 https://raw.githubusercontent.com/summer87279149/surge-shared-modules/main/VideoPCDN-Block.sgmodule
 https://raw.githubusercontent.com/summer87279149/surge-shared-modules/main/T3Code-Proxy.sgmodule
 https://raw.githubusercontent.com/summer87279149/surge-shared-modules/main/SideStore-Refresh.sgmodule
+https://raw.githubusercontent.com/summer87279149/surge-shared-modules/main/AppleCDN-Kingsoft-JSCT.sgmodule
 ```
 
 ## 欢迎贡献（PR & Issue）
