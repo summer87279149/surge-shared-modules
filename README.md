@@ -26,7 +26,7 @@
 
 文件：`VideoPCDN-Block.sgmodule`（Mac 与 iPhone 共用，需开启 MitM 与 Rewrite 才能启用 `:4483` 302 跳转）
 
-- 秒拒 B 站家宽与调度 PCDN（`mcdn.bilivideo.*`、`xy*x*x*x*xy.edge.mountaintoys.cn`、`szbdyd.com`、`*pcdn*.biliapi.net`、`ppio.bilivideo.com`、`upos-*302ppio*.bilivideo.com`、`solseed.cn`）以及网心云、腾讯视频、爱奇艺、快手、斗鱼、虎牙等第三方 PCDN 子域；
+- 秒拒 B 站家宽与调度 PCDN（`mcdn.bilivideo.*`、`xy*x*x*x*xy.edge.mountaintoys.cn`、`szbdyd.com`、`*pcdn*.biliapi.net`、`ppio.bilivideo.com`、`upos-*302ppio*.bilivideo.com`、`solseed.cn`）、抖音金山云网格与跨网家宽 PCDN（`bvmlt.top`、`shenzhyu.work`、`yingt.fun`、`110.43.121.3`、`ydycdn.cn`、`ndcpp.com`、`*.free-lbv*.idouyinvod.com`，不触碰 `douyinvod.com` 官源）以及网心云、腾讯视频、爱奇艺、快手、斗鱼、虎牙等第三方 PCDN 子域；
 - 保留不直接拒掉 `b-baaa*.edge.mountaintoys.cn:4483`（实测直接封死整个 `mountaintoys.cn` 会导致约一半 B 站视频无备胎而黑屏/无声）与明文跨网跳转域 `*.yirujs.com`，改为仅对 `/upgcxcode/` 点播分片返回 `HTTP 302` 跳转至官方商业 CDN；
 - 支持通过模块参数 `MirrorHost` 随时切换目标官源：默认 `upos-sz-mirrorali.bilivideo.com`（阿里云），也可改为 `upos-sz-mirrorhw.bilivideo.com`（华为云）、`upos-sz-mirrorcos.bilivideo.com`（腾讯云）或 `upos-sz-mirrorbd.bilivideo.com`（百度云）；
 - 因为是 `302` 跳转，视频正文直连官方商业 CDN 下载，不经过 Surge MitM 解密。

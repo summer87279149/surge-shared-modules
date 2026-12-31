@@ -1,16 +1,18 @@
 #!name=视频去 PCDN 加速（官源 CDN）
-#!desc=Version 1.1.0. 屏蔽 B 站家宽/P2P 调度 PCDN 与主流视频第三方 PCDN 子域，并将 B 站跨网 edge.mountaintoys.cn:4483 与明文 yirujs.com 点播流 302 跳转至官方商业 CDN（默认阿里云，可切华为云/腾讯云）。需开启 MitM 与 Rewrite。
+#!desc=Version 1.2.0. 屏蔽 B 站、抖音（金山云网格/跨网家宽/自研 PCDN）与主流视频第三方 PCDN 子域，并将 B 站跨网 edge.mountaintoys.cn:4483 与明文 yirujs.com 点播流 302 跳转至官方商业 CDN（默认阿里云，可切华为云/腾讯云）。需开启 MitM 与 Rewrite。
 #!author=Tien
 #!homepage=https://github.com/summer87279149/surge-shared-modules
 #!category=Video
-#!version=1.1.0
+#!version=1.2.0
 #!arguments=MirrorHost:upos-sz-mirrorali.bilivideo.com
 #!arguments-desc=MirrorHost: B 站跨网 edge.mountaintoys.cn:4483 与 yirujs.com 点播流 302 跳转的目标官方商业 CDN。默认 upos-sz-mirrorali.bilivideo.com（阿里云），也可按所在运营商改为 upos-sz-mirrorhw.bilivideo.com（华为云）、upos-sz-mirrorcos.bilivideo.com（腾讯云）或 upos-sz-mirrorbd.bilivideo.com（百度云）。
 
 [Rule]
-# 视频去 PCDN 加速（官源 CDN）v1.1.0
+# 视频去 PCDN 加速（官源 CDN）v1.2.0
 # 1. 屏蔽已实测 0% 死片的家宽/第三方视频 PCDN（pre-matching + REJECT-NO-DROP 瞬间促播放器切换官方备胎；extended-matching 补抓 HTTPDNS 裸连 SNI）
 RULE-SET,VideoPCDN,REJECT-NO-DROP,pre-matching,extended-matching
+# 抖音金山云网格 PCDN 调度 IP（/trace/v3?module=kcg）
+IP-CIDR,110.43.121.3/32,REJECT-NO-DROP,no-resolve,pre-matching
 # 2. 禁止 edge.mountaintoys.cn 走 UDP/QUIC，迫使其回退 TCP HTTPS 以便下方 MITM 302 跳转到官方商业 CDN
 AND,((DOMAIN-SUFFIX,edge.mountaintoys.cn,extended-matching),(OR,((PROTOCOL,QUIC),(PROTOCOL,UDP)))),REJECT-NO-DROP,pre-matching
 
@@ -38,6 +40,14 @@ DOMAIN-SUFFIX,pkoplink.com
 DOMAIN-SUFFIX,bsccdn.net
 DOMAIN-SUFFIX,nexusedgeio.com
 DOMAIN-SUFFIX,ietheivaicai.com
+
+# 抖音金山云网格 PCDN、跨网家宽节点（free-lbv / ydycdn.cn）与字节自研 PCDN 控制域（不碰 douyinvod.com 官源）
+DOMAIN-SUFFIX,bvmlt.top
+DOMAIN-SUFFIX,shenzhyu.work
+DOMAIN-SUFFIX,yingt.fun
+DOMAIN-SUFFIX,ydycdn.cn
+DOMAIN-SUFFIX,ndcpp.com
+DOMAIN-WILDCARD,*.free-lbv*.idouyinvod.com
 
 # 腾讯视频 / 爱奇艺 / 快手 / 虎牙 / 斗鱼精准 PCDN 与 P2P 域名（不含任何主站或微信通话域）
 DOMAIN-SUFFIX,hcdn.video.qq.com
